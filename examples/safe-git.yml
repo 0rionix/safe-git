@@ -1,0 +1,60 @@
+version: 1
+
+mode: block
+
+commit:
+  convention: conventional
+  max_subject_length: 72
+  require_body_for_large_diff: true
+  forbid_phrases:
+    - "stuff"
+    - "misc"
+    - "changes"
+    - "wip"
+
+branch:
+  allowed_patterns:
+    - "feature/*"
+    - "fix/*"
+    - "chore/*"
+    - "docs/*"
+
+push:
+  max_commits_ahead: 12
+  require_clean_worktree: false
+
+pr:
+  max_files_changed: 25
+  max_lines_changed: 800
+  require_sections:
+    - Summary
+    - Changes
+    - Testing
+    - Risk
+  forbid_phrases:
+    - "minor changes"
+    - "various fixes"
+    - "updated stuff"
+    - "AI generated"
+
+paths:
+  high_risk:
+    - "migrations/**"
+    - "infra/**"
+    - ".github/workflows/**"
+    - "auth/**"
+    - "security/**"
+  require_tests_when_changed:
+    - changed: "src/**"
+      tests:
+        - "tests/**"
+        - "**/*.test.*"
+        - "**/*.spec.*"
+
+ai:
+  enabled: false
+  provider: none
+  checks:
+    - commit_message_matches_diff
+    - pr_description_matches_diff
+    - risk_summary
